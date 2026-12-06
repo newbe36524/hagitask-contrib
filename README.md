@@ -26,9 +26,12 @@ repository so a stabilized task can be moved without restructuring.
 
 ```bash
 pnpm install
+pnpm run check:registry
 pnpm run validate
 pnpm test
 ```
+
+These match the checks in `.github/workflows/validate-contrib-packages.yml`. Node.js 24+ is required.
 
 Only packages under `data/` are discovered. Generated catalogs and archives do
 not belong in this repository.
