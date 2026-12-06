@@ -33,6 +33,7 @@ Node.js 24+ is required (`engines`; CI runs Node 24). `.github/workflows/validat
 - A new `data/<taskId>/` package needs a scenario image: a recipe in the img-gen set `scenario-stage-backgrounds` and a registry entry for the script key `hagitask.<taskId>` in the frontend registry `repos/web/web/src/config/scenarioBackgrounds.ts` (monorepo path). A package without one shows its group's default picture (`group-hagitask`). A missing image is not a validation failure.
 - Enabled task target selections may use only the scope sources `owner-project-repositories`, `vault-registry`, or `project-registry`; unknown sources fail validation.
 - Keep internal packages compatible with the community repository layout so promotion does not require restructuring.
+- Workflow form `local-hub-source` (see `hagi:repo-workflow`): commit on `main` and `git push origin main`. Never push to the `github` remote (the public host) directly, and never force-push.
 
 ## Deployment
 
