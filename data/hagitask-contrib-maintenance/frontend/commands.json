@@ -14,18 +14,21 @@
       "id": "new",
       "groupId": "maintenance",
       "label": "new",
+      "icon": "frontend/icons/new.avif",
       "description": { "key": "commands.newDescription" }
     },
     {
       "id": "dev",
       "groupId": "maintenance",
       "label": "dev",
+      "icon": "frontend/icons/dev.avif",
       "description": { "key": "commands.devDescription" }
     },
     {
       "id": "publish",
       "groupId": "maintenance",
       "label": "publish",
+      "icon": "frontend/icons/publish.avif",
       "description": { "key": "commands.publishDescription" }
     }
   ]
