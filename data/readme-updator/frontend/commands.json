@@ -14,18 +14,21 @@
       "id": "update",
       "groupId": "readme-updator",
       "label": "update",
+      "icon": "frontend/icons/update.avif",
       "description": { "key": "commands.updateDescription" }
     },
     {
       "id": "translate",
       "groupId": "readme-updator",
       "label": "translate",
+      "icon": "frontend/icons/translate.avif",
       "description": { "key": "commands.translateDescription" }
     },
     {
       "id": "init",
       "groupId": "readme-updator",
       "label": "init",
+      "icon": "frontend/icons/init.avif",
       "description": { "key": "commands.initDescription" }
     }
   ]
