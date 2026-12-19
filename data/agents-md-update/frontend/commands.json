@@ -14,18 +14,21 @@
       "id": "new",
       "groupId": "agents-md-update",
       "label": "new",
+      "icon": "frontend/icons/new.avif",
       "description": { "key": "commands.newDescription" }
     },
     {
       "id": "incresement update",
       "groupId": "agents-md-update",
       "label": "incresement update",
+      "icon": "frontend/icons/incresement-update.avif",
       "description": { "key": "commands.incrementalDescription" }
     },
     {
       "id": "shrink",
       "groupId": "agents-md-update",
       "label": "shrink",
+      "icon": "frontend/icons/shrink.avif",
       "description": { "key": "commands.shrinkDescription" }
     }
   ]
