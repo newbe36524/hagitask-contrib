@@ -23,7 +23,7 @@ pnpm test
 
 Run validation and tests after changing a package contract, prompt binding, locale, or validator.
 
-Node.js 24+ is required (`engines`; CI runs Node 24). `.github/workflows/validate-contrib-packages.yml` runs `pnpm install`, `pnpm run check:registry`, `pnpm run validate`, and `pnpm test` (`test/validate.test.mjs`); keep local runs equivalent. `validate` is `hagitask validate .` from the pinned `@hagicode/hagitask` devDependency.
+Node.js 24+ is required (`engines`; CI runs Node 24). `.github/workflows/validate-contrib-packages.yml` runs `pnpm install --frozen-lockfile`, fails if `pnpm-lock.yaml` changes, then runs `pnpm run check:registry`, `pnpm run validate`, and `pnpm test` (`test/validate.test.mjs`); keep local runs equivalent and do not commit lockfile drift. `validate` is `hagitask validate .` from the pinned `@hagicode/hagitask` devDependency.
 
 ## Conventions
 
@@ -32,12 +32,15 @@ Node.js 24+ is required (`engines`; CI runs Node 24). `.github/workflows/validat
 - Do not copy or edit local schema files or generated publication output.
 - A new `data/<taskId>/` package needs a scenario image: a recipe in the img-gen set `scenario-stage-backgrounds` and a registry entry for the script key `hagitask.<taskId>` in the frontend registry `repos/web/web/src/config/scenarioBackgrounds.ts` (monorepo path). A package without one shows its group's default picture (`group-hagitask`). A missing image is not a validation failure.
 - Enabled task target selections may use only the scope sources `owner-project-repositories`, `vault-registry`, or `project-registry`; unknown sources fail validation.
+- Command icons live in `data/<taskId>/frontend/icons/*.avif` and are referenced by the `icon` field of `frontend/commands.json` (for example `frontend/icons/publish.avif`).
 - Keep internal packages compatible with the community repository layout so promotion does not require restructuring.
 - Workflow form `local-hub-source` (see `hagi:repo-workflow`): commit on `main` and `git push origin main`. Never push to the `github` remote (the public host) directly, and never force-push.
 
 ## Deployment
 
 This repository is an intermediate source, not the public publication target. Promote only validated package source to `hagitask-community-packages`; the site owns catalog and archive generation.
+
+`.gitea/workflows/sync-main.yml` fast-forwards GitHub's `main` to this repository's `main` on push, every 30 minutes, and on manual dispatch. It never force-pushes and fails instead of overwriting a diverged GitHub `main`; it needs the `GH_SYNC_TOKEN` secret.
 
 ## Publish Preparation
 
@@ -50,6 +53,6 @@ Copy only the authored package source from `data/<taskId>/` to the target checko
 ## Package management
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
-- Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run (reviewed individually, `false` means reviewed and denied); review any new dependency that has an install script and add it there.
+- Settings live in `pnpm-workspace.yaml`. Its only key today is `minimumReleaseAgeExclude` for `@hagicode/*` (first-party packages are published and consumed the same day); it declares no `allowBuilds` list.
 - A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package instead of hoisting it.
