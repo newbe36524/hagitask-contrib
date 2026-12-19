@@ -14,12 +14,14 @@
       "id": "arrange-star",
       "groupId": "github",
       "label": "arrange-star",
+      "icon": "frontend/icons/arrange-star.avif",
       "description": { "key": "commands.arrangeStarDescription" }
     },
     {
       "id": "update-repo-description",
       "groupId": "github",
       "label": "update-repo-description",
+      "icon": "frontend/icons/update-repo-description.avif",
       "description": { "key": "commands.updateRepoDescriptionDescription" }
     }
   ]
