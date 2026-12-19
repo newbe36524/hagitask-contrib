@@ -10,11 +10,11 @@
     }
   ],
   "commands": [
-    { "id": "init", "groupId": "codegraph", "label": "init", "description": { "key": "commands.initDescription" } },
-    { "id": "status", "groupId": "codegraph", "label": "status", "description": { "key": "commands.statusDescription" } },
-    { "id": "sync", "groupId": "codegraph", "label": "sync", "description": { "key": "commands.syncDescription" } },
-    { "id": "upgrade", "groupId": "codegraph", "label": "upgrade", "description": { "key": "commands.upgradeDescription" } },
-    { "id": "uninit", "groupId": "codegraph", "label": "uninit", "description": { "key": "commands.uninitDescription" } },
-    { "id": "explore", "groupId": "codegraph", "label": "explore", "description": { "key": "commands.exploreDescription" } }
+    { "id": "init", "groupId": "codegraph", "label": "init", "icon": "frontend/icons/init.avif", "description": { "key": "commands.initDescription" } },
+    { "id": "status", "groupId": "codegraph", "label": "status", "icon": "frontend/icons/status.avif", "description": { "key": "commands.statusDescription" } },
+    { "id": "sync", "groupId": "codegraph", "label": "sync", "icon": "frontend/icons/sync.avif", "description": { "key": "commands.syncDescription" } },
+    { "id": "upgrade", "groupId": "codegraph", "label": "upgrade", "icon": "frontend/icons/upgrade.avif", "description": { "key": "commands.upgradeDescription" } },
+    { "id": "uninit", "groupId": "codegraph", "label": "uninit", "icon": "frontend/icons/uninit.avif", "description": { "key": "commands.uninitDescription" } },
+    { "id": "explore", "groupId": "codegraph", "label": "explore", "icon": "frontend/icons/explore.avif", "description": { "key": "commands.exploreDescription" } }
   ]
 }
